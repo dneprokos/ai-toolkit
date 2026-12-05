@@ -1,6 +1,6 @@
 # jira-toolkit
 
-Jira Cloud through the Atlassian MCP: create, search and update issues; file well-formed bugs from Playwright failures or descriptions with duplicate checks; format messy bug reports; review stories; and measure defect leakage with a shareable dashboard. Project settings live in the project, not the plugin.
+Jira Cloud through the Atlassian MCP: create, search and update issues; file well-formed bugs from Playwright failures or descriptions with duplicate checks; format messy bug reports; review stories; and measure defect leakage and sprint health with shareable dashboards. Project settings live in the project, not the plugin.
 
 ## Install
 
@@ -21,6 +21,7 @@ From a local clone, run `/plugin marketplace add ./` in the repository root inst
 | skill | `jira-toolkit:jira-issue-searcher` | Search and browse Jira Cloud issues via the Atlassian MCP. |
 | skill | `jira-toolkit:jira-issue-updater` | Update existing Jira Cloud issues via the Atlassian MCP: transition statuses, add comments, edit fields (priority, labels, fix version, summary), and link issues. |
 | skill | `jira-toolkit:jira-metrics-bug-leakage` | Measure defect leakage — the share of bugs found in production rather than before release — from the Defect Detection Phase field in Jira. |
+| skill | `jira-toolkit:jira-metrics-sprint-health` | Measure how a sprint plan held — say/do, scope added and removed, carry-over, cycle time, at-risk work — with a velocity trend over recent sprints. |
 | skill | `jira-toolkit:jira-story-reviewer` | Fetch a Jira story by ticket ID via the Atlassian MCP and review its description and acceptance criteria against the 8 Key Characteristics of Good Requirements. |
 
 ## Prerequisites
@@ -42,8 +43,9 @@ would break the tool names the skills call.
 | `jira-issue-creator`, `-searcher`, `-updater` | `.claude/jira-toolkit/jira-defaults.local.json` | `skills/jira-issue-creator/config/jira-defaults.local.example.json` |
 | `jira-bug-creator` | `.claude/jira-toolkit/jira-bug-creator.json` | `skills/jira-bug-creator/config.json` |
 | `jira-metrics-bug-leakage` | `.claude/jira-toolkit/jira-metrics-bug-leakage.json` | `skills/jira-metrics-bug-leakage/config.json` |
+| `jira-metrics-sprint-health` | `.claude/jira-toolkit/jira-metrics-sprint-health.json` | `skills/jira-metrics-sprint-health/config.json` |
 
-`JIRA_TOOLKIT_CONFIG_DIR` overrides the folder for the last two. The bundled `config.json` files describe the
+`JIRA_TOOLKIT_CONFIG_DIR` overrides the folder for the last three. The bundled `config.json` files describe the
 demo project (`SCRUM`) and are what the tests assert against. Keep `.claude/jira-toolkit/*.local.json` out of git.
 
 ## Tests
@@ -51,4 +53,5 @@ demo project (`SCRUM`) and are what the tests assert against. Keep `.claude/jira
 ```bash
 node --test plugins/jira-toolkit/skills/jira-bug-creator/scripts/bug.test.js
 node --test plugins/jira-toolkit/skills/jira-metrics-bug-leakage/scripts/leakage.test.js
+node --test plugins/jira-toolkit/skills/jira-metrics-sprint-health/scripts/sprint-health.test.js
 ```

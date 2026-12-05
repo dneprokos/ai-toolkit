@@ -44,7 +44,7 @@ Historical differences between folders (from when they were mirrored):
 | `git-workflow` | `git-branch-creator`, `git-commit-creator`, `git-push-creator`, `git-pr-creator`, `git-workflow-orchestrator`, `windows-secretmanagement-setup` | `git-change-analyst` |
 | `unit-test-generator` | `unit-test-generator`, `ut-analyst`, `ut-architect`, `ut-coder`, `test-coverage-workflow-creator` | `ut-analyst`, `ut-architect`, `ut-coder` |
 | `web-qa-explorer` | `exploratory-testing`, `web-user-guide` | `et-sitemapper`, `et-explorer` |
-| `jira-toolkit` | `jira-issue-creator/-searcher/-updater`, `jira-bug-creator`, `jira-story-reviewer`, `bug-report-formatter`, `jira-metrics-bug-leakage` | — |
+| `jira-toolkit` | `jira-issue-creator/-searcher/-updater`, `jira-bug-creator`, `jira-story-reviewer`, `bug-report-formatter`, `jira-metrics-bug-leakage`, `jira-metrics-sprint-health` | — |
 | `api-test-design` | `api-test-scenario-rtm-generator/-updater/-backfill`, `requirements-reviewer`, `rest-api-design`, `owasp-security-check` | — |
 | `agent-metrics` | `agent-metrics-report` | hooks `agent-metrics.mjs` (`hooks/hooks.json`) |
 | `skill-authoring` | `skill-validator`, `agentic-workflow-review` | — |
@@ -114,13 +114,14 @@ Copied from `dneprokos/suvore-qa-confa-test-automation` as reference. Edit there
 - **Hooks** — `agent-metrics.mjs` ships in the `agent-metrics` plugin (`hooks/hooks.json`: `PreToolUse` / `PostToolUse` / `PostToolUseFailure` on `Task|Agent`), enabled for this repo in `.claude/settings.json`. It writes to `.workflow/metrics/` (gitignored). Its `LIVE_STATUSES` copy in `hooks/lib/workflow-statuses.mjs` must equal the one in `scripts/workflow-state.mjs` (a test checks). `prompted-by.mjs` and `codex-review.mjs` are unwired Stop-hook examples in `docs/examples/hooks/`.
 - **Plugin dependencies** — `qa-ship-tests` runs `git-workflow:git-workflow-orchestrator`; `qa-workflow` reads metrics via `plugins/agent-metrics/hooks/metrics-report.mjs`. `qa-jira-transition` stays in `.claude/agents/` with the pipeline.
 - **Plugin** — `plugins/slack-bug-triage/` is self-contained (skill, five `triage-*` agents, scripts, tests). Its paths use `${CLAUDE_PLUGIN_ROOT}`. Do not copy any plugin's skills or agents into `.claude/` — they would load twice.
-- **Jira config** — `jira-bug-creator` and `jira-metrics-bug-leakage` (plugin `jira-toolkit`) read `$JIRA_TOOLKIT_CONFIG_DIR/<skill>.json`, then `.claude/jira-toolkit/<skill>.json` in the project, then the bundled demo `config.json` (`SCRUM`, site, `cloudId`, custom field ids), which their tests assert. `slack-bug-triage` still hardcodes the demo values in its own `config.json`.
+- **Jira config** — `jira-bug-creator`, `jira-metrics-bug-leakage` and `jira-metrics-sprint-health` (plugin `jira-toolkit`) read `$JIRA_TOOLKIT_CONFIG_DIR/<skill>.json`, then `.claude/jira-toolkit/<skill>.json` in the project, then the bundled demo `config.json` (`SCRUM`, site, `cloudId`, custom field ids), which their tests assert. `slack-bug-triage` still hardcodes the demo values in its own `config.json`.
 
 ```bash
 node --test "scripts/__tests__/*.test.mjs"                         # pipeline scripts (1 known fail: spec-lint lints the source repo's specs)
 node --test "plugins/agent-metrics/scripts/__tests__/*.test.mjs"   # metrics hooks
 node --test plugins/jira-toolkit/skills/jira-bug-creator/scripts/bug.test.js
 node --test plugins/jira-toolkit/skills/jira-metrics-bug-leakage/scripts/leakage.test.js
+node --test plugins/jira-toolkit/skills/jira-metrics-sprint-health/scripts/sprint-health.test.js
 ```
 
 `scripts/__fixtures__/**`, `scripts/__tests__/**` and the plugins' `scripts/__tests__/**` / `__fixtures__/**` are pinned to LF in `.gitattributes`; tests compare bytes.

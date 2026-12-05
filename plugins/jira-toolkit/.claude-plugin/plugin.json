@@ -1,7 +1,7 @@
 {
   "name": "jira-toolkit",
-  "description": "Jira Cloud through the Atlassian MCP: create, search and update issues; file well-formed bugs from Playwright failures or descriptions with duplicate checks; format messy bug reports; review stories; and measure defect leakage with a shareable dashboard. Project settings live in the project, not the plugin.",
-  "version": "1.0.0",
+  "description": "Jira Cloud through the Atlassian MCP: create, search and update issues; file well-formed bugs from Playwright failures or descriptions with duplicate checks; format messy bug reports; review stories; and measure defect leakage and sprint health with shareable dashboards. Project settings live in the project, not the plugin.",
+  "version": "1.1.0",
   "author": {
     "name": "Kostiantyn Teltov",
     "url": "https://github.com/dneprokos"
@@ -13,6 +13,8 @@
     "atlassian",
     "bugs",
     "qa",
-    "metrics"
+    "metrics",
+    "sprint",
+    "agile"
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "_note": "Demo values. Field ids are the Jira Cloud defaults; confirm yours with getJiraIssueTypeMetaWithFields. Copy this file to .claude/jira-toolkit/jira-metrics-sprint-health.json in your project and edit it there.",
+
+  "site": "https://dneprokos-test.atlassian.net",
+  "cloudId": "66b3ea22-1466-4c68-afca-75d07051091c",
+  "projectKey": "SCRUM",
+  "boardId": null,
+
+  "fields": {
+    "sprint": "customfield_10020",
+    "storyPoints": "customfield_10016",
+    "flagged": "customfield_10021"
+  },
+
+  "excludeIssueTypes": ["Sub-task", "Subtask"],
+  "todoStatuses": ["To Do", "Backlog", "Open", "New", "Selected for Development"],
+  "blockerLinkType": "Blocks",
+
+  "commitGraceMinutes": 60,
+  "sprintLengthDays": 14,
+  "trendSprints": 6,
+  "changelogCap": 80,
+
+  "targets": {
+    "sayDo": 0.8,
+    "warnAt": 0.7,
+    "scopeChange": 0.15,
+    "carryover": 0.2,
+    "minSprintsForTrend": 3,
+    "minEstimatedShare": 0.6
+  },
+
+  "paths": {
+    "outDir": ".sprint-health",
+    "issues": ".sprint-health/issues.json",
+    "changelogs": ".sprint-health/changelogs.json"
+  }
+}
