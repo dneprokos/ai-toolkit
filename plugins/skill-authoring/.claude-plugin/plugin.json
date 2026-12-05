@@ -1,0 +1,19 @@
+{
+  "name": "skill-authoring",
+  "description": "Tools for people who build agent skills and plugins: a security and structure validator for skills, agents, plugins and settings, and a senior-architect critique of any agentic workflow with a scored report and Keep/Remove/Merge/Split/Redesign verdicts.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Kostiantyn Teltov",
+    "url": "https://github.com/dneprokos"
+  },
+  "repository": "https://github.com/dneprokos/ai-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "plugins",
+    "validation",
+    "security",
+    "agentic-workflow",
+    "review"
+  ]
+}

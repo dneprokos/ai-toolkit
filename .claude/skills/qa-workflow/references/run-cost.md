@@ -6,8 +6,8 @@ return. It is part of the skill: same rules, including the one that no file here
 Every agent run costs tokens and wall time, and **no agent can report its own**. The numbers come from
 outside the conversation: three hooks on the subagent tool record that a run was launched and how it
 ended, and the run's bill is summed from the transcript the harness writes for every subagent under
-`~/.claude/projects/<slug>/<session_id>/subagents/`. All of it is `.claude/hooks/agent-metrics.mjs`,
-registered in `.claude/settings.json`, plus `.claude/hooks/metrics-report.mjs` which finishes what the
+`~/.claude/projects/<slug>/<session_id>/subagents/`. All of it is the `agent-metrics` plugin: `hooks/agent-metrics.mjs`,
+registered in the plugin's `hooks/hooks.json`, plus `hooks/metrics-report.mjs` which finishes what the
 hooks could only start.
 
 | Hook | Fires | Records |
@@ -58,7 +58,7 @@ Treat that line as the last field of the receipt. Two cases:
   name the row it was copied from.
 * **A background agent** — the line lands at the *launch* with `status=background` and
   `tokens=unavailable`, because nothing has been spent yet. When the completion notification arrives,
-  run `node .claude/hooks/metrics-report.mjs <TICKET-ID> --last <agent>` and copy from *that* line.
+  run `node plugins/agent-metrics/hooks/metrics-report.mjs <TICKET-ID> --last <agent>` and copy from *that* line.
   Do not copy the notification's own `<usage>` block into `history`: its `subagent_tokens` is the
   final turn's context, not the run's bill, and `WS-W20` will refuse it for want of a `metrics_seq`.
 
@@ -85,7 +85,7 @@ Do not aggregate by hand and do not re-print the per-run lines you already echoe
 run, render the table with
 
 ```bash
-node .claude/hooks/metrics-report.mjs <TICKET-ID>
+node plugins/agent-metrics/hooks/metrics-report.mjs <TICKET-ID>
 ```
 
 which prints one row per run **in log order**, an `n/N` run counter per agent so a three-iteration

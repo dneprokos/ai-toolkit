@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "ai-toolkit",
-  "description": "Claude Code plugins from the dneprokos/ai-toolkit repository.",
+  "description": "Claude Code plugins from the dneprokos/ai-toolkit repository: git workflow, QA and test design, Jira, browser QA, agent metrics, skill authoring and writing helpers.",
   "owner": {
     "name": "Kostiantyn Teltov",
     "url": "https://github.com/dneprokos"
@@ -17,6 +17,114 @@
         "jira",
         "bug-triage",
         "qa"
+      ]
+    },
+    {
+      "name": "git-workflow",
+      "description": "Branch, commit, push and open a GitHub PR in scripted phases, with preview/dry-run and a commit-message analyst sub-agent.",
+      "source": "./plugins/git-workflow",
+      "category": "workflow",
+      "keywords": [
+        "git",
+        "github",
+        "pull-request",
+        "conventional-commits",
+        "workflow"
+      ]
+    },
+    {
+      "name": "unit-test-generator",
+      "description": "Analyst → Architect → Coder sub-agent pipeline that writes compilable unit tests for C#, Java, Python and TypeScript.",
+      "source": "./plugins/unit-test-generator",
+      "category": "testing",
+      "keywords": [
+        "testing",
+        "unit-tests",
+        "test-design",
+        "nunit",
+        "junit",
+        "pytest",
+        "vitest"
+      ]
+    },
+    {
+      "name": "web-qa-explorer",
+      "description": "Time-boxed exploratory testing and screenshot user guides for web apps through a guarded Playwright wrapper.",
+      "source": "./plugins/web-qa-explorer",
+      "category": "testing",
+      "keywords": [
+        "exploratory-testing",
+        "playwright",
+        "qa",
+        "user-guide",
+        "web"
+      ]
+    },
+    {
+      "name": "jira-toolkit",
+      "description": "Create, search and update Jira issues, file bugs with duplicate checks, review stories and measure defect leakage.",
+      "source": "./plugins/jira-toolkit",
+      "category": "productivity",
+      "keywords": [
+        "jira",
+        "atlassian",
+        "bugs",
+        "qa",
+        "metrics"
+      ]
+    },
+    {
+      "name": "api-test-design",
+      "description": "API test scenario RTMs, requirements review, REST API design guidance and an OWASP Top 10 check.",
+      "source": "./plugins/api-test-design",
+      "category": "testing",
+      "keywords": [
+        "api",
+        "testing",
+        "rtm",
+        "requirements",
+        "rest",
+        "owasp"
+      ]
+    },
+    {
+      "name": "agent-metrics",
+      "description": "Hooks that record every sub-agent run's duration, tokens and cost, plus a per-run cost report.",
+      "source": "./plugins/agent-metrics",
+      "category": "monitoring",
+      "keywords": [
+        "metrics",
+        "hooks",
+        "subagents",
+        "tokens",
+        "cost"
+      ]
+    },
+    {
+      "name": "skill-authoring",
+      "description": "Validate skills, agents and plugins for structure and security, and critique agentic workflows.",
+      "source": "./plugins/skill-authoring",
+      "category": "development",
+      "keywords": [
+        "skills",
+        "plugins",
+        "validation",
+        "security",
+        "agentic-workflow",
+        "review"
+      ]
+    },
+    {
+      "name": "docs-and-comms",
+      "description": "README polishing, meeting-notes recaps and Slack Block Kit markdown generation.",
+      "source": "./plugins/docs-and-comms",
+      "category": "productivity",
+      "keywords": [
+        "readme",
+        "documentation",
+        "meeting-notes",
+        "slack",
+        "writing"
       ]
     }
   ]

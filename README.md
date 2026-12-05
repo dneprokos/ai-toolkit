@@ -50,6 +50,33 @@ Each skill targets a specific workflow and is activated by natural-language prom
 | [`web-user-guide`](.github/skills/web-user-guide/)                                       | Writes an end-user guide with screenshots by driving the real page through `playwright-cli`                                                          | `SKILL.md`, references, scripts          |
 | [`windows-secretmanagement-setup`](.github/skills/windows-secretmanagement-setup/)       | Installs and configures Windows SecretManagement + SecretStore for PowerShell credential storage (bootstraps `GitHubToken` for PR skills)            | `SKILL.md`                               |
 
+## Claude Code Plugins
+
+This repository is a Claude Code plugin marketplace named `ai-toolkit` ([`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)). For Claude Code, install a plugin instead of copying skill folders:
+
+```text
+/plugin marketplace add dneprokos/ai-toolkit
+/plugin install git-workflow@ai-toolkit
+```
+
+| Plugin | Contents |
+| --- | --- |
+| [`git-workflow`](plugins/git-workflow/) | `git-branch-creator`, `git-commit-creator`, `git-push-creator`, `git-pr-creator`, `git-workflow-orchestrator`, `windows-secretmanagement-setup`; agent `git-change-analyst` |
+| [`unit-test-generator`](plugins/unit-test-generator/) | `unit-test-generator` orchestrator, `ut-analyst`, `ut-architect`, `ut-coder` (skills and agents), `test-coverage-workflow-creator` |
+| [`web-qa-explorer`](plugins/web-qa-explorer/) | `exploratory-testing`, `web-user-guide`; agents `et-sitemapper`, `et-explorer` |
+| [`jira-toolkit`](plugins/jira-toolkit/) | `jira-issue-creator`, `jira-issue-searcher`, `jira-issue-updater`, `jira-bug-creator`, `jira-story-reviewer`, `bug-report-formatter`, `jira-metrics-bug-leakage` |
+| [`api-test-design`](plugins/api-test-design/) | `api-test-scenario-rtm-generator`, `-updater`, `-backfill`, `requirements-reviewer`, `rest-api-design`, `owasp-security-check` |
+| [`agent-metrics`](plugins/agent-metrics/) | Sub-agent cost hooks and the `agent-metrics-report` skill |
+| [`skill-authoring`](plugins/skill-authoring/) | `skill-validator`, `agentic-workflow-review` |
+| [`docs-and-comms`](plugins/docs-and-comms/) | `readme-polisher`, `meeting-notes-summarizer`, `slack-markdown-generator` |
+| [`slack-bug-triage`](plugins/slack-bug-triage/) | Slack bug channel → Jira triage with five `triage-*` agents |
+
+Plugin versions are bumped automatically by a repository hook ([`.claude/hooks/plugin-version-bump.mjs`](.claude/hooks/plugin-version-bump.mjs)): once per branch, minor when a skill, agent, command or hook is added or removed, patch for any other change.
+
+Plugin skills are namespaced: `/git-workflow:git-commit-creator`. Each plugin's README lists prerequisites, project-level config and the permission rule to add. Skills that are not in a plugin stay in [`.claude/skills/`](.claude/skills/); the split and its reasons are in [`docs/plugin-split-plan.md`](docs/plugin-split-plan.md).
+
+The skill table above links the `.github/skills/` copies (GitHub Copilot). Those are frozen and may lag behind the plugins.
+
 ## Unit Test Generator Agent
 
 The three `ut-*` skills are coordinated by a dedicated agent: [`.github/agents/unit-test-generator.agent.md`](.github/agents/unit-test-generator.agent.md).
@@ -87,23 +114,18 @@ These pieces come from the conference project [`suvore-qa-confa-test-automation`
 | QA workflow pipeline | [`.claude/skills/qa-workflow/`](.claude/skills/qa-workflow/), [`.claude/skills/qa-ship-tests/`](.claude/skills/qa-ship-tests/), `.claude/agents/qa-*.md`, `.claude/agents/aqa-*.md` | Orchestrator skill driving nine sub-agents from a Jira ticket to requirements, test design, Playwright API and UI tests, reviews, and a pull request |
 | Pipeline contracts | [`docs/automation/`](docs/automation/), [`scripts/`](scripts/) | Spec etalons, verdict and revision contracts, plus the state, lint, and API-surface scripts the agents call |
 | Concept and sample run | [`docs/conference/`](docs/conference/) | Why the workflow is shaped this way, diagrams, and a real run report with per-agent cost |
-| `git-change-analyst` | [`.claude/agents/git-change-analyst.md`](.claude/agents/git-change-analyst.md) | Haiku sub-agent that reads the working tree and proposes a Conventional Commits message |
-| Hooks | [`.claude/hooks/`](.claude/hooks/) | `agent-metrics` (records every sub-agent run and its token cost), `metrics-report`, `prompted-by`, `codex-review` |
+| `git-change-analyst` | [`plugins/git-workflow/agents/git-change-analyst.md`](plugins/git-workflow/agents/git-change-analyst.md) | Haiku sub-agent that reads the working tree and proposes a Conventional Commits message |
+| Hooks | [`plugins/agent-metrics/`](plugins/agent-metrics/), [`docs/examples/hooks/`](docs/examples/hooks/) | `agent-metrics` plugin (records every sub-agent run and its token cost, `metrics-report`); `prompted-by` and `codex-review` Stop-hook examples |
 | `slack-bug-triage` plugin | [`plugins/slack-bug-triage/`](plugins/slack-bug-triage/), [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Skill, five `triage-*` sub-agents, and journal scripts packaged as an installable plugin |
 
 Things to know before using them:
 
 - **The QA pipeline is reference material here.** Its agents write Playwright tests against the conference project's suite (`tests/`, `pages/`, `fixtures/`), which is not part of this repository. Read it for the orchestration pattern; run it from the source project.
-- **Jira values are the demo project's.** `jira-bug-creator`, `jira-metrics-bug-leakage`, and the plugin read site, `cloudId`, project key (`SCRUM`), and custom field ids from their `config.json`. Change those before pointing them at your own Jira.
-- **Only `agent-metrics` is wired** in `.claude/settings.json`; it writes to the gitignored `.workflow/metrics/`. `prompted-by` and `codex-review` are Stop-hook examples to wire yourself (`codex-review` needs the Codex CLI).
+- **Jira values default to the demo project's.** `jira-bug-creator` and `jira-metrics-bug-leakage` fall back to a bundled `config.json` (site, `cloudId`, project key `SCRUM`, custom field ids); put your own in `.claude/jira-toolkit/<skill>.json` in your project. `slack-bug-triage` still reads its own `config.json`.
+- **`agent-metrics` is a plugin now**, enabled for this repository in `.claude/settings.json`; it writes to the gitignored `.workflow/metrics/`. `prompted-by` and `codex-review` are Stop-hook examples to wire yourself (`codex-review` needs the Codex CLI).
 - **Script tests** run with Node, no install needed: `node --test "scripts/__tests__/*.test.mjs"`. One `spec-lint` test fails here because it lints the source project's own specs.
 
-Install the plugin from this repository:
-
-```text
-/plugin marketplace add dneprokos/ai-toolkit
-/plugin install slack-bug-triage@ai-toolkit
-```
+The QA pipeline uses the `git-workflow`, `jira-toolkit` and `agent-metrics` plugins; this repository's `.claude/settings.json` enables them. Install the triage plugin with `/plugin install slack-bug-triage@ai-toolkit`.
 
 ## Getting Started
 
@@ -293,14 +315,21 @@ ai-toolkit/
 ├── .cursor/
 │   └── skills/                # Cursor Agent Skills mirror
 ├── .claude/
-│   ├── agents/                # Sub-agents: ut-*, qa-*, aqa-*, git-change-analyst
-│   ├── hooks/                 # agent-metrics, metrics-report, prompted-by, codex-review
-│   ├── settings.json          # Permissions, hooks wiring (blocks .env reads)
-│   └── skills/                # Claude Code mirror, plus qa-workflow, qa-ship-tests
+│   ├── agents/                # QA pipeline sub-agents: qa-*, aqa-*
+│   ├── settings.json          # Permissions, enabled plugins (blocks .env reads)
+│   └── skills/                # Skills not in a plugin, plus qa-workflow, qa-ship-tests
 ├── .claude-plugin/
 │   └── marketplace.json       # Makes this repo a plugin marketplace
 ├── plugins/
-│   └── slack-bug-triage/      # Skill + triage-* sub-agents + scripts
+│   ├── agent-metrics/         # Sub-agent cost hooks + report skill
+│   ├── api-test-design/       # RTM, requirements review, REST design, OWASP
+│   ├── docs-and-comms/        # README, meeting notes, Slack markdown
+│   ├── git-workflow/          # Branch → commit → push → PR
+│   ├── jira-toolkit/          # Jira issues, bugs, stories, leakage metrics
+│   ├── skill-authoring/       # Skill validator, agentic workflow review
+│   ├── slack-bug-triage/      # Skill + triage-* sub-agents + scripts
+│   ├── unit-test-generator/   # ut-* pipeline + coverage workflow creator
+│   └── web-qa-explorer/       # Exploratory testing, web user guides
 ├── scripts/                   # QA pipeline state, lint, API-surface scripts and tests
 ├── token_prediction_example.py  # Streaming token prediction demo
 ├── .env.example               # Template for ANTHROPIC_API_KEY
@@ -312,8 +341,8 @@ ai-toolkit/
 
 Contributions are welcome. If you add a new skill:
 
-1. Create `.github/skills/{skill-name}/SKILL.md` with correct YAML frontmatter.
-2. Mirror the folder to `.cursor/skills/{skill-name}/` and `.claude/skills/{skill-name}/`.
+1. If it belongs to an existing plugin, create `plugins/{plugin}/skills/{skill-name}/SKILL.md`; otherwise `.claude/skills/{skill-name}/SKILL.md`. Reference files inside a plugin as `${CLAUDE_PLUGIN_ROOT}/…`.
+2. Do not mirror it to `.github/skills/` or `.cursor/skills/` unless you need it in Copilot or Cursor.
 3. Keep the skill focused on one workflow domain.
 4. If the skill coordinates other skills, create an agent under `.github/agents/` instead.
 

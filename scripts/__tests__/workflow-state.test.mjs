@@ -1319,3 +1319,9 @@ test("check-streams falls back to the design the state file records, and reports
   assert.equal(status, 3, stderr);
   assert.match(stderr, /no test design at /);
 });
+
+test("LIVE_STATUSES matches the copy in the agent-metrics plugin", async () => {
+  const { LIVE_STATUSES } = await import("../workflow-state.mjs");
+  const plugin = await import("../../plugins/agent-metrics/hooks/lib/workflow-statuses.mjs");
+  assert.deepEqual(plugin.LIVE_STATUSES, LIVE_STATUSES);
+});

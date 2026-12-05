@@ -4,12 +4,8 @@
   ],
   "permissions": {
     "allow": [
-      "Bash(pwsh * .github/skills/git-branch-creator/scripts/create-branch.ps1*)",
-      "Bash(pwsh * .github/skills/git-commit-creator/scripts/create-commit.ps1*)",
-      "Bash(pwsh * .github/skills/git-pr-creator/scripts/create-pr.ps1*)",
-      "Bash(pwsh * .github/skills/git-push-creator/scripts/push-branch.ps1*)",
-      "Bash(pwsh * .github/skills/git-workflow-orchestrator/scripts/run-git-ship-workflow.ps1*)",
-      "Bash(node .claude/skills/exploratory-testing/scripts/pw.mjs*)",
+      "Bash(pwsh -NoProfile -File *git-workflow*)",
+      "Bash(node *web-qa-explorer*pw.mjs*)",
       "mcp__atlassian__*"
     ],
     "deny": [
@@ -17,26 +13,10 @@
     ]
   },
   "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Task|Agent",
-        "hooks": [
-          {
-            "type": "command",
-            "timeout": 5,
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/agent-metrics.mjs\" --pre"
-          }
-        ]
-      }
-    ],
     "PostToolUse": [
       {
         "matcher": "Edit|Write",
         "hooks": [
-          {
-            "type": "command",
-            "command": "pwsh -NoProfile -Command \"$d = $input | ConvertFrom-Json; $p = $d.tool_input.file_path; if ($p -match '\\.github[\\\\/]skills[\\\\/]') { Write-Output 'MIRROR REMINDER: sync changes to .claude/skills/ and .cursor/skills/' }\""
-          },
           {
             "type": "command",
             "command": "pwsh -NoProfile -Command \"$d = $input | ConvertFrom-Json; $p = $d.tool_input.file_path; if ($p -match '\\.py$') { if (Get-Command ruff -ErrorAction SilentlyContinue) { ruff check $p } else { Write-Output 'ruff not found - skipping lint (install: pip install ruff)' } }\""
@@ -44,30 +24,45 @@
         ]
       },
       {
-        "matcher": "Task|Agent",
+        "matcher": "Edit|Write|MultiEdit",
         "hooks": [
           {
             "type": "command",
             "timeout": 10,
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/agent-metrics.mjs\" --post"
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/plugin-version-bump.mjs\" --edit"
           }
         ]
       }
     ],
-    "PostToolUseFailure": [
+    "Stop": [
       {
-        "matcher": "Task|Agent",
         "hooks": [
           {
             "type": "command",
             "timeout": 10,
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/agent-metrics.mjs\" --failed"
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/plugin-version-bump.mjs\" --sweep"
           }
         ]
       }
     ]
   },
   "enabledPlugins": {
-    "playwright@claude-plugins-official": true
+    "playwright@claude-plugins-official": true,
+    "git-workflow@ai-toolkit": true,
+    "jira-toolkit@ai-toolkit": true,
+    "agent-metrics@ai-toolkit": true,
+    "unit-test-generator@ai-toolkit": true,
+    "web-qa-explorer@ai-toolkit": true,
+    "api-test-design@ai-toolkit": true,
+    "skill-authoring@ai-toolkit": true,
+    "docs-and-comms@ai-toolkit": true
+  },
+  "extraKnownMarketplaces": {
+    "ai-toolkit": {
+      "source": {
+        "source": "github",
+        "repo": "dneprokos/ai-toolkit"
+      }
+    }
   }
 }
