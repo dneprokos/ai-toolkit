@@ -16,7 +16,7 @@ The last phase of the QA automation workflow. It turns reviewed test code into o
 traces back to the Jira ticket, the scenarios implemented, and the validation that was actually run.
 
 It performs no git operation of its own. Branch, commit, push and PR are delegated, phase by phase, to
-**git-workflow-orchestrator** (agent-driven path, section A of that skill). This skill supplies the
+**`git-workflow:git-workflow-orchestrator`** (the `git-workflow` plugin; agent-driven path, section A of that skill). This skill supplies the
 gate, the naming, and the PR body — the parts specific to this workflow.
 
 Run it on the main thread. It reads files and invokes other skills; a subagent can do neither.
@@ -181,10 +181,11 @@ ticket is intended) · **Decline** (stop). No hit -> do not ask; a question with
 not a question.
 
 **Then run the phases.** Write the staged-file list to a temp file, one repo-relative path per line,
-and the PR body to another, then invoke section B:
+and the PR body to another, then invoke section B. `<git-workflow-orchestrator skill dir>` is the base directory
+shown when `git-workflow:git-workflow-orchestrator` loads (inside the installed `git-workflow` plugin); write it out in full:
 
 ```powershell
-pwsh -NoProfile -File ./.claude/skills/git-workflow-orchestrator/scripts/run-git-ship-workflow.ps1 `
+pwsh -NoProfile -File "<git-workflow-orchestrator skill dir>/scripts/run-git-ship-workflow.ps1" `
   -BranchName "test/<TICKET-ID>-e2e-automation" `
   -CommitMessage "<the message the user approved>" `
   -PathspecFile "<temp file: the two reports' Changed Files, one per line>" `

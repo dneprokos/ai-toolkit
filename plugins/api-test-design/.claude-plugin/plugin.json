@@ -1,0 +1,19 @@
+{
+  "name": "api-test-design",
+  "description": "API test design: generate, update and backfill API test scenario RTMs (requirements traceability matrices) with boundary, validation and OWASP coverage; review requirements against the 8 characteristics of good requirements; REST API design guidance; and an OWASP Top 10 security check.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Kostiantyn Teltov",
+    "url": "https://github.com/dneprokos"
+  },
+  "repository": "https://github.com/dneprokos/ai-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "api",
+    "testing",
+    "rtm",
+    "requirements",
+    "rest",
+    "owasp"
+  ]
+}

@@ -5,3 +5,4 @@ scripts/__fixtures__/** text eol=lf
 scripts/__tests__/** text eol=lf
 plugins/slack-bug-triage/scripts/__fixtures__/** text eol=lf
 plugins/slack-bug-triage/scripts/__tests__/** text eol=lf
+plugins/agent-metrics/scripts/__tests__/** text eol=lf

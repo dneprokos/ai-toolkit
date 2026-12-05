@@ -454,7 +454,7 @@ receipt; treat it as the receipt's last field, echo `step`, `mode`, `duration`, 
 `tool_uses` in the step summary, and copy them into `history` **together with `metrics_seq`**, the
 line's `seq=` value — that pointer is what `WS-W20` checks. For a **background** agent the line lands at
 the launch with `tokens=unavailable`; when the completion notification arrives, run
-`node .claude/hooks/metrics-report.mjs <TICKET-ID> --last <agent>` and copy from that line instead.
+`node plugins/agent-metrics/hooks/metrics-report.mjs <TICKET-ID> --last <agent>` and copy from that line instead.
 Never copy the notification's own `<usage>` block: its `subagent_tokens` is the final turn's context,
 not the run's bill.
 

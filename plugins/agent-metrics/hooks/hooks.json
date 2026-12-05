@@ -1,0 +1,41 @@
+{
+  "description": "Measures every sub-agent run (Task/Agent tool): start, end, failure, token usage and cost. Writes to <project>/.workflow/metrics/.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Task|Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 5,
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/agent-metrics.mjs\" --pre"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Task|Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/agent-metrics.mjs\" --post"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Task|Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/agent-metrics.mjs\" --failed"
+          }
+        ]
+      }
+    ]
+  }
+}

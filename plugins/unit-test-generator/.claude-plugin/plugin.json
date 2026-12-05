@@ -1,0 +1,20 @@
+{
+  "name": "unit-test-generator",
+  "description": "Three-phase unit test generation for C#, Java, Python and TypeScript: an Analyst (test plan via EP/BVA/decision tables/state transitions), an Architect (mock/real strategy, assertions) and a Coder (compilable AAA test file), each a sub-agent on its own model. Plus a generator for a nightly GitHub Agentic Workflow that raises coverage one file at a time.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Kostiantyn Teltov",
+    "url": "https://github.com/dneprokos"
+  },
+  "repository": "https://github.com/dneprokos/ai-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "testing",
+    "unit-tests",
+    "test-design",
+    "nunit",
+    "junit",
+    "pytest",
+    "vitest"
+  ]
+}
