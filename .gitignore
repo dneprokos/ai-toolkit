@@ -60,6 +60,7 @@ wheels/
 .claude/jira-toolkit/*.local.json
 .claude/jira-toolkit/jira-bug-creator.json
 .claude/jira-toolkit/jira-metrics-bug-leakage.json
+.claude/jira-toolkit/jira-metrics-sprint-health.json
 
 # Environment variables
 .env
@@ -79,6 +80,9 @@ wheels/
 
 # Bug leakage export, metrics and dashboard (jira-metrics-bug-leakage, regenerated on every run)
 /.bug-leakage/
+
+# Sprint health export, changelogs, metrics and dashboard (jira-metrics-sprint-health)
+/.sprint-health/
 
 # Slack triage per-run scratch (slack-bug-triage plugin). The journal.jsonl ledger stays tracked.
 /.slack-triage/runs/

@@ -62,7 +62,7 @@
     },
     {
       "name": "jira-toolkit",
-      "description": "Create, search and update Jira issues, file bugs with duplicate checks, review stories and measure defect leakage.",
+      "description": "Create, search and update Jira issues, file bugs with duplicate checks, review stories, and measure defect leakage and sprint health.",
       "source": "./plugins/jira-toolkit",
       "category": "productivity",
       "keywords": [
