@@ -86,8 +86,8 @@ Validates the item is well-formed.
 - If the repository has a `.claude-plugin/marketplace.json`: ⚠️ Warning if the plugin is
   not listed, ❌ Fail if its `source` does not resolve to the plugin directory
 - Every bundled skill and agent passes its own Structure rules
-- ⚠️ Warning if a bundled skill or agent contains an absolute user path (`C:\Users\...`,
-  `/Users/...`, `/home/...`) — a plugin is installed on other machines and must use
+- ⚠️ Warning if a bundled skill or agent contains an absolute user path (a Windows `Users` folder,
+  `/Users/<name>`, `/home/<name>`) — a plugin is installed on other machines and must use
   `${CLAUDE_PLUGIN_ROOT}`
 
 **Settings**

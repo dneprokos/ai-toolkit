@@ -3,7 +3,6 @@ name: unit-test-generator
 description: >-
   Generate unit tests via a 3-phase pipeline with per-phase model selection: Analyst (opus, test plan) → Architect (opus, mock strategy) → Coder (sonnet, test file). Supports C#, Java, Python, TypeScript/React. Use when asked to generate, create, or write unit tests for any class or function. Add 'skipReview: true' to skip phase reviews and run all phases in one pass.
 argument-hint: "class name or attach source file; add 'skipReview: true' to skip phase reviews"
-tools: [read, search, edit]
 ---
 
 # Unit Test Generator — Orchestrator Skill

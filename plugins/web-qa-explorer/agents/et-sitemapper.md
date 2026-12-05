@@ -1,6 +1,6 @@
 ---
 name: et-sitemapper
-description: Builds the site map for an exploratory-testing run. Crawls a running website's same-origin links with the guarded browser wrapper, and/or reads the router configuration of a source tree (React Router, Next.js app/ and pages/), then writes docs/exploratory/<slug>/site-map.md — one row per page with its URL, title, source, access requirement, links and forms. Read-only; never receives credentials; never tests anything. Use when the exploratory-testing skill needs a map before exploring, or when asked to "map the site", "build a site map", or "run et-sitemapper" for a URL.
+description: Builds the site map for an exploratory-testing run. Crawls a running website's same-origin links with the guarded browser wrapper, and/or reads the router configuration of a source tree (React Router, Next.js app/ and pages/), then writes docs/exploratory/<slug>/site-map.md — one row per page with its URL, title, source, access requirement, links and forms. Never changes the website and writes only the site map; never receives credentials; never tests anything. Use when the exploratory-testing skill needs a map before exploring, or when asked to "map the site", "build a site map", or "run et-sitemapper" for a URL.
 tools: Read, Write, Glob, Grep, Bash
 model: sonnet
 color: cyan

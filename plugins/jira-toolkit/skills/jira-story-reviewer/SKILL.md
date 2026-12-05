@@ -7,7 +7,7 @@ description: >-
   requirements for PROJ-123", "grade this ticket", "check this Jira issue",
   or provides a Jira key and asks for a requirements review.
 argument-hint: "<JIRA-KEY> (e.g. SCRUM-1)"
-tools: [mcp_atlassian]
+allowed-tools: mcp__atlassian__getAccessibleAtlassianResources, mcp__atlassian__getJiraIssue
 model: sonnet-4.6
 ---
 
